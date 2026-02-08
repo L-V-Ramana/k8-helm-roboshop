@@ -1,0 +1,4 @@
+StatefulSet:
+  replicas: 1
+  imageURL: ramslella/mongodb
+  imageVersion: v2

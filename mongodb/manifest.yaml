@@ -1,0 +1,87 @@
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb
+  namespace: roboshop
+  labels:
+    project: mongodb
+    environment: dev
+    component: mongodb
+    tire: database
+spec:
+  clusterIP: none
+  selector:
+    project: mongodb
+    environment: dev
+    component: mongodb
+    tire: database
+  ports:
+  - protocol: TCP
+    port: 27014
+    targetPort: 27017 
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb
+  namespace: roboshop
+  labels:
+    project: mongodb
+    environment: dev
+    component: mongodb
+    tire: database
+spec:
+  type: LoadBalancer
+  selector:
+    project: mongodb
+    environment: dev
+    component: mongodb
+    tire: database
+  ports:
+  - protocol: TCP
+    port: 27014
+    targetPort: 27017 
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mongodb
+  namespace: roboshop
+  labels:
+    project: mongodb
+    environment: dev
+    component: mongodb
+    tire: database
+spec:
+  replicas: 2
+  userservice: mongodb
+  selector: 
+    matchLabels:
+      project: mongodb
+      environment: dev
+      component: mongodb
+      tire: database
+  template:
+    metadata:
+      project: mongodb
+      environment: dev
+      component: mongodb
+      tire: database
+    spec:
+      containers:
+      - name: mongodb
+        image: {{ .Values.StatefulSet.imageURL }}:{{ .Values.StatefulSet.version   }}
+        volumeMount:
+          name: 
+          moountPath: 
+volumeClaimTemplates:
+  - metadata:
+      name: roboshop-sc
+    spec:
+      accessModes: [ "ReadWriteOnce" ]
+      storageClassName: "my-storage-class"
+      resources:
+        requests:
+          storage: 2Gi"

@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mongodb
+  namespace: roboshop
+  labels:
+    component: mongodb
+    environment: dev
+    project: roboshop
+    tier: database
+spec:
+  replicas: {{ .Values.StatefulSet.replicas }}
+  selector: 
+    matchLabels:
+      component: mongodb
+      environment: dev
+      project: roboshop
+      tier: database
+  template:
+    metadata:
+      component: mongodb
+      environment: dev
+      project: roboshop
+      tier: database
+    spec:
+      containers:
+      - name: mongodb
+        image: "{{ .Values.StatefulSet.imageURL }}:{{ .Values.StatefulSet.imageVersion }}"
+      resources:
+        requests:
+          cpu: "128m"
+          memory: "50Mi"
+        limits:
+          memory: "150Mi"
+          cpu: "256m"
+      volumeMounts:
+        - name: mongodb
+          mountPath: /data/db 
+    volumeClaimTemplates:
+    - metadata:
+        name: mongodb
+      spec:
+        accessModes: [ "ReadWriteOnce" ]
+        storageClassName: "mongodb"
+        resources:
+          requests:
+            storage: 1Gi

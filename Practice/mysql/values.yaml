@@ -1,0 +1,3 @@
+StatefulSet:
+  imageURL: ramslella/mysql
+  imageVersion: v2

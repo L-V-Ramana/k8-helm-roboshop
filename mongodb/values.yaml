@@ -1,0 +1,3 @@
+ StatefulSet:
+  imageVersion: ramslella/mongodb
+  version: v1

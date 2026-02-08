@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: NameSpace
+metadata:
+  name: robodhop
+  labels:
+    project: roboshop
+    component: namespace
+    environment: dev
+    tire: app

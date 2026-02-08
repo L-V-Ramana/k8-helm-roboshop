@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: NameSpace
+metadata:
+  name: roboshop
+  labels:
+    project: mongodb
+    environment: dev
+    component: mongodb
+    tire: database

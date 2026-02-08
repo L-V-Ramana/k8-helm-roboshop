@@ -1,0 +1,46 @@
+
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mysql
+  labels:
+    project: roboshop
+    environment: dev
+    component: mysql
+    tire: database
+spec:
+  replicas: 2
+  serviceName: "mysql-headless"
+  selector:
+    matchLabels:
+      project: roboshop
+      environment: dev
+      component: mysql
+      tire: database
+  template:
+    metadata:
+      name: mysql
+      labels:
+        project: roboshop
+        environment: dev
+        component: mysql
+        tire: database
+    spec:
+      containers:
+      - name: mysql
+        image: "{{ .Values.StatefulSet.imageURL }}:{{ .Values.StatefulSet.imageVersion }}"
+        envFrom: 
+        - secretRef:
+            name: mysql
+        volumeMounts:
+        - name: mysql-data
+          mountPath: /var/lib/mysql
+  volumeClaimTemplates:
+  - metadata:
+      name: mysql-data
+    spec:
+     accessModes: ["ReadWriteOnce"]
+     storageClassName: "roboshop-ebs"
+     resources:
+      requests:
+        storage: 2Gi 

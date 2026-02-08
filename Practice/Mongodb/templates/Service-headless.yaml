@@ -1,0 +1,21 @@
+apiVersion: v2
+kind: Service
+metadata:
+  name: mongodb-headless
+  labels:
+    component: mongodb
+    environment: dev
+    project: roboshop
+    tier: database
+spec:
+  clusterIP: none
+  selector:
+    component: mongodb
+    environment: dev
+    project: roboshop
+    tier: database
+  ports:
+  - protocol: TCP
+    port: 27017
+    targetPort: 26017
+
